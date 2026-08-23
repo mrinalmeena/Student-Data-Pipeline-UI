@@ -11,7 +11,6 @@ REQUIRED_COLUMNS = [
     "Total",
 ]
 
-
 def clean_column_names(df):
     """
     Standardize column names.
