@@ -11,7 +11,7 @@ st.set_page_config(
 
 
 
-st.title("Student Data Pipeline & UI")
+st.title("Student Data Pipeline")
 
 st.write(
     "Upload a raw student CSV to clean, filter, "
