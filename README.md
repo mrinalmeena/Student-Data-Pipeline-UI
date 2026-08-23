@@ -143,7 +143,7 @@ Student-Data-Pipeline-UI/
 
 ## Live Demo
 
-Live Application: YOUR_STREAMLIT_APP_URL
+Live Application: https://student-data-pipeline-ui.streamlit.app
 
 Note: This is a placeholder; cloud deployment is pending.
 
