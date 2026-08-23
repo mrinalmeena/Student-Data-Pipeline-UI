@@ -12,10 +12,6 @@ REQUIRED_COLUMNS = [
 ]
 
 
-# --------------------------------------------------
-# COLUMN CLEANING
-# --------------------------------------------------
-
 def clean_column_names(df):
     """
     Standardize column names.
@@ -45,10 +41,6 @@ def clean_column_names(df):
     return df
 
 
-# --------------------------------------------------
-# NAME CLEANING
-# --------------------------------------------------
-
 def clean_names(df):
     """
     Remove surrounding quotes, extra spaces and
@@ -76,10 +68,6 @@ def clean_names(df):
 
     return df, int(changes)
 
-
-# --------------------------------------------------
-# GENDER CLEANING
-# --------------------------------------------------
 
 def clean_gender(df):
     """
@@ -119,10 +107,6 @@ def clean_gender(df):
     return df, int(changes)
 
 
-# --------------------------------------------------
-# GRADE CLEANING
-# --------------------------------------------------
-
 def clean_grade(df):
     """
     Normalize values such as 'Grade 10' and '10'
@@ -159,9 +143,6 @@ def clean_grade(df):
     return df, int(changes)
 
 
-# --------------------------------------------------
-# NUMERIC CLEANING
-# --------------------------------------------------
 
 def clean_numeric_columns(df):
     """
@@ -197,10 +178,6 @@ def clean_numeric_columns(df):
     return df, int(invalid_values)
 
 
-# --------------------------------------------------
-# MISSING VALUE HANDLING
-# --------------------------------------------------
-
 def handle_missing_values(df):
     """
     Handle missing academic scores.
@@ -226,9 +203,6 @@ def handle_missing_values(df):
     return df, missing_values
 
 
-# --------------------------------------------------
-# DUPLICATE REMOVAL
-# --------------------------------------------------
 
 def remove_duplicates(df):
     """
@@ -247,10 +221,6 @@ def remove_duplicates(df):
 
     return df, int(removed)
 
-
-# --------------------------------------------------
-# TOTAL VALIDATION
-# --------------------------------------------------
 
 def recalculate_total(df):
     """
@@ -275,9 +245,6 @@ def recalculate_total(df):
     return df, int(incorrect_totals)
 
 
-# --------------------------------------------------
-# COMPLETE CLEANING PIPELINE
-# --------------------------------------------------
 
 def clean_student_data(df):
 
@@ -293,17 +260,9 @@ def clean_student_data(df):
         "totals_recalculated": 0,
     }
 
-
-    # --------------------------------------------------
-    # 1. STANDARDIZE COLUMN NAMES
-    # --------------------------------------------------
-
     df = clean_column_names(df)
 
 
-    # --------------------------------------------------
-    # 2. VALIDATE REQUIRED COLUMNS
-    # --------------------------------------------------
 
     missing_columns = [
         column
@@ -319,9 +278,6 @@ def clean_student_data(df):
         )
 
 
-    # --------------------------------------------------
-    # 3. CLEAN TEXT / CATEGORY VALUES
-    # --------------------------------------------------
 
     df, name_changes = clean_names(df)
     stats["name_values_cleaned"] = name_changes
@@ -333,52 +289,33 @@ def clean_student_data(df):
     stats["grade_values_cleaned"] = grade_changes
 
 
-    # --------------------------------------------------
-    # 4. CONVERT NUMERIC VALUES
-    # --------------------------------------------------
 
     df, invalid_numeric = clean_numeric_columns(df)
 
     stats["invalid_numeric_values"] = invalid_numeric
 
 
-    # --------------------------------------------------
-    # 5. HANDLE MISSING VALUES
-    # --------------------------------------------------
 
     df, missing_values = handle_missing_values(df)
 
     stats["Missing Cells Handled"] = missing_values
 
 
-    # --------------------------------------------------
-    # 6. REMOVE EXACT DUPLICATES
-    # --------------------------------------------------
 
     df, duplicates_removed = remove_duplicates(df)
 
     stats["duplicates_removed"] = duplicates_removed
 
 
-    # --------------------------------------------------
-    # 7. RECALCULATE TOTAL
-    # --------------------------------------------------
 
     df, totals_recalculated = recalculate_total(df)
 
     stats["totals_recalculated"] = totals_recalculated
 
 
-    # --------------------------------------------------
-    # 8. DEFAULT STATUS
-    # --------------------------------------------------
 
     df["Status"] = "Active"
 
-
-    # --------------------------------------------------
-    # FINAL COUNT
-    # --------------------------------------------------
 
     stats["clean_records"] = len(df)
 
