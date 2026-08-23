@@ -4,19 +4,12 @@ import pandas as pd
 from data_cleaner import clean_student_data
 
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
-
 st.set_page_config(
     page_title="Student Data Pipeline",
     layout="wide"
 )
 
 
-# --------------------------------------------------
-# PAGE HEADER
-# --------------------------------------------------
 
 st.title("Student Data Pipeline & UI")
 
@@ -26,9 +19,6 @@ st.write(
 )
 
 
-# --------------------------------------------------
-# FILE UPLOAD
-# --------------------------------------------------
 
 uploaded_file = st.file_uploader(
     "Upload Student CSV",
@@ -36,9 +26,6 @@ uploaded_file = st.file_uploader(
 )
 
 
-# --------------------------------------------------
-# MAIN APPLICATION
-# --------------------------------------------------
 
 if uploaded_file is not None:
 
@@ -49,11 +36,6 @@ if uploaded_file is not None:
     )
 
     try:
-
-        # --------------------------------------------------
-        # DATA CLEANING
-        # --------------------------------------------------
-
         cleaned_df, stats = clean_student_data(raw_df)
 
         st.success(
@@ -62,9 +44,6 @@ if uploaded_file is not None:
         )
 
 
-        # --------------------------------------------------
-        # CLEANING SUMMARY
-        # --------------------------------------------------
 
         st.subheader("Cleaning Summary")
 
@@ -95,9 +74,6 @@ if uploaded_file is not None:
             )
 
 
-        # --------------------------------------------------
-        # MINIMUM TOTAL FILTER
-        # --------------------------------------------------
 
         st.subheader("Shortlist Filter")
 
@@ -112,9 +88,6 @@ if uploaded_file is not None:
         )
 
 
-        # --------------------------------------------------
-        # STUDENT STATUS MANAGEMENT
-        # --------------------------------------------------
 
         st.subheader("Student Status")
 
@@ -147,19 +120,13 @@ if uploaded_file is not None:
         )
 
 
-        # --------------------------------------------------
-        # CREATE LIVE SHORTLIST
-        # --------------------------------------------------
-
+        
         shortlist = edited_df[
             (edited_df["Total"] >= min_total) &
             (edited_df["Status"] == "Active")
         ].copy()
 
 
-        # --------------------------------------------------
-        # SHORTLIST STATISTICS
-        # --------------------------------------------------
 
         st.subheader("Live Shortlist")
 
@@ -185,22 +152,11 @@ if uploaded_file is not None:
                 f"{average_total:.2f}"
             )
 
-
-        # --------------------------------------------------
-        # DISPLAY LIVE SHORTLIST
-        # --------------------------------------------------
-
         st.dataframe(
             shortlist,
             use_container_width=True,
             hide_index=True
         )
-
-
-        # --------------------------------------------------
-        # PREPARE EXPORT DATA
-        # --------------------------------------------------
-
         active_students = edited_df[
             edited_df["Status"] == "Active"
         ].copy()
@@ -210,9 +166,7 @@ if uploaded_file is not None:
         ].copy()
 
 
-        # --------------------------------------------------
-        # EXPORT DATA
-        # --------------------------------------------------
+        
 
         st.subheader("Export Data")
 
@@ -264,9 +218,6 @@ if uploaded_file is not None:
             )
 
 
-    # --------------------------------------------------
-    # ERROR HANDLING
-    # --------------------------------------------------
 
     except Exception as e:
 
